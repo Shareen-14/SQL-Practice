@@ -1,3 +1,67 @@
+-- =====================================================
+-- SQL PRACTICE - DAY 04
+-- Topics: Primary Key, Foreign Key, INNER JOIN,
+--         LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN,
+--         JOIN with WHERE and table aliases
+-- Database: SQLPractice
+-- Tables: Employees, Departments
+-- =====================================================
+
+USE SQLPractice;
+GO
+
+-- 1. VERIFY THE TABLES
+SELECT * FROM Employees;
+SELECT * FROM Departments;
+
+
+-- 2. INNER JOIN
+-- Returns only rows with matching values in both tables.
+
+-- Display employee name and department name
+SELECT
+    Employees.Name,
+    Departments.DepartmentName
+FROM Employees
+INNER JOIN Departments
+    ON Employees.DepartmentId = Departments.DepartmentId;
+
+-- Display employee name, salary and department name
+SELECT
+    Employees.Name,
+    Employees.Salary,
+    Departments.DepartmentName
+FROM Employees
+INNER JOIN Departments
+    ON Employees.DepartmentId = Departments.DepartmentId;
+
+
+-- 3. LEFT JOIN
+-- Returns all rows from Employees and matching rows from Departments.
+-- Unmatched Departments columns are NULL.
+
+SELECT
+    Employees.Name,
+    Employees.Salary,
+    Departments.DepartmentName
+FROM Employees
+LEFT JOIN Departments
+    ON Employees.DepartmentId = Departments.DepartmentId;
+
+
+-- 4. RIGHT JOIN
+-- Returns all rows from Departments and matching rows from Employees.
+-- Unmatched Employees columns are NULL.
+
+SELECT
+    Employees.Name,
+    Employees.Salary,
+    Departments.DepartmentName
+FROM Employees
+RIGHT JOIN Departments
+    ON Employees.DepartmentId = Departments.DepartmentId;
+
+
 -- 5. FULL OUTER JOIN
 -- Returns all rows from both tables.
 -- Unmatched columns are NULL.
